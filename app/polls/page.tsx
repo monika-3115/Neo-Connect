@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { BarChart2, CheckCircle2, History, ListTodo } from 'lucide-react';
 import Footer from '@/components/layout/Footer';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function PollsPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -28,7 +30,7 @@ export default function PollsPage() {
   const fetchPolls = async () => {
     if (!user?.token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/polls', {
+      const res = await fetch(`${API_URL}/api/polls`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       if (res.ok) {
@@ -50,7 +52,7 @@ export default function PollsPage() {
 
     setIsVoting(pollId);
     try {
-      const res = await fetch(`http://localhost:5000/api/polls/${pollId}/vote`, {
+      const res = await fetch(`${API_URL}/api/polls/${pollId}/vote`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

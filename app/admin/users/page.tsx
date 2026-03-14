@@ -29,7 +29,8 @@ export default function UserManagementPage() {
   const fetchUsers = async () => {
     if (!user?.token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/users', {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${API_URL}/api/users`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       if (res.ok) setAllUsers(await res.json());
@@ -46,7 +47,8 @@ export default function UserManagementPage() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/users', {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${API_URL}/api/users`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

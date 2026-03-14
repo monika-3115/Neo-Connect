@@ -12,6 +12,8 @@ import { Label } from "@/components/ui/label";
 import { FileUp, FileText, Trash2, Download, Search } from 'lucide-react';
 import Footer from '@/components/layout/Footer';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function MinutesManagementPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -34,7 +36,7 @@ export default function MinutesManagementPage() {
   const fetchMinutes = async () => {
     if (!user?.token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/minutes', {
+      const res = await fetch(`${API_URL}/api/minutes`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       if (res.ok) setMinutes(await res.json());
@@ -61,7 +63,7 @@ export default function MinutesManagementPage() {
     formData.append('document', file); 
 
     try {
-      const res = await fetch('http://localhost:5000/api/minutes', {
+      const res = await fetch(`${API_URL}/api/minutes`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${user?.token}` },
         body: formData 
@@ -89,7 +91,7 @@ export default function MinutesManagementPage() {
     
     setIsDeletingId(id);
     try {
-      const res = await fetch(`http://localhost:5000/api/minutes/${id}`, {
+      const res = await fetch(`${API_URL}/api/minutes/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${user?.token}` }
       });
@@ -214,7 +216,7 @@ export default function MinutesManagementPage() {
                             
                             <div className="flex items-center gap-3 mt-3">
                               <a 
-                                href={`http://localhost:5000${minute.fileUrl}`} 
+                                href={`${API_URL}${minute.fileUrl}`} 
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs text-indigo-600 font-medium hover:underline"

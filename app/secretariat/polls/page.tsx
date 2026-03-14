@@ -12,6 +12,8 @@ import { Label } from "@/components/ui/label";
 import { PieChart, PlusCircle, X, Users, Clock, CalendarClock, Ban, BarChart2, Trash2, RotateCcw } from 'lucide-react';
 import Footer from '@/components/layout/Footer';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function PollManagementPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -43,7 +45,7 @@ export default function PollManagementPage() {
   const fetchAllPolls = async () => {
     if (!user?.token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/polls', {
+      const res = await fetch(`${API_URL}/api/polls`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       if (res.ok) {
@@ -86,7 +88,7 @@ export default function PollManagementPage() {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/polls', {
+      const res = await fetch(`${API_URL}/api/polls`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user?.token}` },
         body: JSON.stringify({ question, optionTexts: finalOptions.map(opt => opt.text), expiresAt: expiresAt || undefined })
@@ -107,7 +109,7 @@ export default function PollManagementPage() {
   const handleClosePoll = async (pollId: string) => {
     setIsProcessingId(pollId);
     try {
-      const res = await fetch(`http://localhost:5000/api/polls/${pollId}/close`, {
+      const res = await fetch(`${API_URL}/api/polls/${pollId}/close`, {
         method: 'PUT', headers: { Authorization: `Bearer ${user?.token}` }
       });
       if (res.ok) fetchAllPolls();
@@ -118,7 +120,7 @@ export default function PollManagementPage() {
   const handleReopenPoll = async (pollId: string) => {
     setIsProcessingId(pollId);
     try {
-      const res = await fetch(`http://localhost:5000/api/polls/${pollId}/reopen`, {
+      const res = await fetch(`${API_URL}/api/polls/${pollId}/reopen`, {
         method: 'PUT', headers: { Authorization: `Bearer ${user?.token}` }
       });
       if (res.ok) fetchAllPolls();
@@ -130,7 +132,7 @@ export default function PollManagementPage() {
     if (!window.confirm("Are you sure you want to permanently delete this poll and all its votes?")) return;
     setIsProcessingId(pollId);
     try {
-      const res = await fetch(`http://localhost:5000/api/polls/${pollId}`, {
+      const res = await fetch(`${API_URL}/api/polls/${pollId}`, {
         method: 'DELETE', headers: { Authorization: `Bearer ${user?.token}` }
       });
       if (res.ok) {

@@ -25,11 +25,13 @@ export default function StaffCasesPage() {
     if (!isLoading && !user) router.push('/login');
   }, [user, isLoading, router]);
 
+
   useEffect(() => {
     const fetchMyCases = async () => {
       if (!user?.token) return;
       try {
-        const res = await fetch('http://localhost:5000/api/cases/mycases', {
+        const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+        const res = await fetch(`${API_URL}/api/cases/mycases`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         if (res.ok) {
@@ -46,7 +48,8 @@ export default function StaffCasesPage() {
     if (!newMessage.trim() || !selectedCase) return;
     
     try {
-      const res = await fetch(`http://localhost:5000/api/cases/${selectedCase._id}/message`, {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${API_URL}/api/cases/${selectedCase._id}/message`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

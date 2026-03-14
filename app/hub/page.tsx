@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Globe, FileText, Search, Download, ArrowRight, CheckCircle, TrendingUp } from 'lucide-react';
 import Footer from '@/components/layout/Footer';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function PublicHubPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -25,13 +27,12 @@ export default function PublicHubPage() {
   useEffect(() => {
     if (!isLoading && !user) router.push('/login');
   }, [user, isLoading, router]);
-
   useEffect(() => {
     const fetchHubData = async () => {
       if (!user?.token) return;
-
+      
       try {
-        const caseRes = await fetch('http://localhost:5000/api/cases/resolved', {
+        const caseRes = await fetch(`${API_URL}/api/cases/resolved`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         if (caseRes.ok) {
@@ -39,7 +40,7 @@ export default function PublicHubPage() {
           setResolvedCases(publicCases);
         }
 
-        const minRes = await fetch('http://localhost:5000/api/minutes', {
+        const minRes = await fetch(`${API_URL}/api/minutes`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         if (minRes.ok) {
@@ -212,7 +213,7 @@ export default function PublicHubPage() {
                               {new Date(minute.createdAt).toLocaleDateString()}
                             </p>
                             <a 
-                              href={`http://localhost:5000${minute.fileUrl}`} 
+                              href={`${API_URL}${minute.fileUrl}`} 
                               target="_blank" 
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-sm text-blue-600 font-medium mt-3 hover:underline"

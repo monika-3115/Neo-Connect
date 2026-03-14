@@ -11,6 +11,8 @@ import StaffSidebar from '@/components/layout/StaffSidebar';
 import TopNav from '@/components/layout/TopNav';
 import Footer from '@/components/layout/Footer';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function MyCasesPage() {
   const { user, logout, isLoading } = useAuth();
   const router = useRouter();
@@ -43,7 +45,7 @@ export default function MyCasesPage() {
 
   const fetchMyCases = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/cases', {
+      const res = await fetch(`${API_URL}/api/cases`, {
         headers: { Authorization: `Bearer ${user?.token}` }
       });
       if (res.ok) {
@@ -74,7 +76,7 @@ export default function MyCasesPage() {
     if (file) formData.append('attachment', file);
 
     try {
-      const res = await fetch('http://localhost:5000/api/cases', {
+      const res = await fetch(`${API_URL}/api/cases`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${user?.token}` },
         body: formData,

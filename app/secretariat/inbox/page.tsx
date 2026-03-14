@@ -9,6 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Inbox, UserPlus, Clock, AlertTriangle, ArrowUpDown, Search, X, Paperclip, RefreshCw, User, CheckCircle, History } from 'lucide-react';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function CaseInboxPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -35,11 +37,11 @@ export default function CaseInboxPage() {
     const fetchData = async () => {
       if (!user?.token) return;
       try {
-        const caseRes = await fetch('http://localhost:5000/api/cases', {
+        const caseRes = await fetch(`${API_URL}/api/cases`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         
-        const userRes = await fetch('http://localhost:5000/api/users/managers', {
+        const userRes = await fetch(`${API_URL}/api/users/managers`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
 
@@ -73,7 +75,7 @@ export default function CaseInboxPage() {
 
     setIsAssigning(caseId);
     try {
-      const res = await fetch(`http://localhost:5000/api/cases/${caseId}/assign`, {
+      const res = await fetch(`${API_URL}/api/cases/${caseId}/assign`, {
         method: 'PUT',
         headers: { 
           'Content-Type': 'application/json',
@@ -492,7 +494,7 @@ export default function CaseInboxPage() {
                   {selectedCase.attachmentUrl ? (
                     selectedCase.attachmentUrl.toLowerCase().endsWith('.pdf') ? (
                       <a 
-                        href={`http://localhost:5000${selectedCase.attachmentUrl}`} 
+                        href={`${API_URL}${selectedCase.attachmentUrl}`} 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-700 font-bold rounded shadow hover:shadow-md transition-all"
@@ -501,7 +503,7 @@ export default function CaseInboxPage() {
                       </a>
                     ) : (
                       <img 
-                        src={`http://localhost:5000${selectedCase.attachmentUrl}`} 
+                        src={`${API_URL}${selectedCase.attachmentUrl}`} 
                         alt="Case Attachment" 
                         className="w-full h-full object-contain"
                       />

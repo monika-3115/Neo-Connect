@@ -28,10 +28,11 @@ export default function AdminCommandCenter() {
     const fetchSystemData = async () => {
       if (!user?.token) return;
       try {
+        const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
         const [userRes, caseRes, minRes] = await Promise.all([
-          fetch('http://localhost:5000/api/users', { headers: { Authorization: `Bearer ${user.token}` } }),
-          fetch('http://localhost:5000/api/cases', { headers: { Authorization: `Bearer ${user.token}` } }),
-          fetch('http://localhost:5000/api/minutes', { headers: { Authorization: `Bearer ${user.token}` } })
+          fetch(`${API_URL}/api/users`, { headers: { Authorization: `Bearer ${user.token}` } }),
+          fetch(`${API_URL}/api/cases`, { headers: { Authorization: `Bearer ${user.token}` } }),
+          fetch(`${API_URL}/api/minutes`, { headers: { Authorization: `Bearer ${user.token}` } })
         ]);
         
         const users = userRes.ok ? await userRes.json() : [];

@@ -25,12 +25,12 @@ export default function StaffDashboard() {
   useEffect(() => {
     const fetchDashboardData = async () => {
       if (!user?.token) return;
-
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
       try {
-        const caseRes = await fetch('http://localhost:5000/api/cases', {
+        const caseRes = await fetch(`${API_URL}/api/cases`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
-        const pollRes = await fetch('http://localhost:5000/api/polls', {
+        const pollRes = await fetch(`${API_URL}/api/polls`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
 

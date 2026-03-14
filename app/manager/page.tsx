@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Briefcase, Clock, CheckCircle, AlertTriangle, Paperclip, X, MessageCircle, Send } from 'lucide-react';
 import Footer from '@/components/layout/Footer';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 export default function ManagerDashboard() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -34,7 +36,7 @@ export default function ManagerDashboard() {
   const fetchMyCases = async () => {
     if (!user?.token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/cases/assigned', {
+      const res = await fetch(`${API_URL}/api/cases/assigned`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       if (res.ok) {
@@ -60,7 +62,7 @@ export default function ManagerDashboard() {
 
     setIsUpdating(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/cases/${caseId}/status`, {
+      const res = await fetch(`${API_URL}/api/cases/${caseId}/status`, {
         method: 'PUT',
         headers: { 
           'Content-Type': 'application/json',
@@ -86,7 +88,7 @@ export default function ManagerDashboard() {
     if (!newMessage.trim() || !selectedCase) return;
     
     try {
-      const res = await fetch(`http://localhost:5000/api/cases/${selectedCase._id}/message`, {
+      const res = await fetch(`${API_URL}/api/cases/${selectedCase._id}/message`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -331,11 +333,11 @@ export default function ManagerDashboard() {
                 <div className="border border-gray-200 rounded-lg overflow-hidden bg-gray-100 flex-1 flex items-center justify-center min-h-[300px]">
                   {selectedCase.attachmentUrl ? (
                     selectedCase.attachmentUrl.toLowerCase().endsWith('.pdf') ? (
-                      <a href={`http://localhost:5000${selectedCase.attachmentUrl}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-700 font-bold rounded shadow hover:shadow-md transition-all">
+                      <a href={`${API_URL}${selectedCase.attachmentUrl}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-700 font-bold rounded shadow hover:shadow-md transition-all">
                         Click to View PDF Document
                       </a>
                     ) : (
-                      <img src={`http://localhost:5000${selectedCase.attachmentUrl}`} alt="Case Attachment" className="w-full h-full object-contain" />
+                      <img src={`${API_URL}${selectedCase.attachmentUrl}`} alt="Case Attachment" className="w-full h-full object-contain" />
                     )
                   ) : (
                     <span className="text-gray-400 italic">No attachment provided.</span>
